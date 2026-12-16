@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 
-export PCDS_CONDA_VER=6.1.0
-source /cds/group/pcds/pyps/conda/pcds_conda
+# shellcheck disable=SC1091
+source /cds/group/pcds/engineering_tools/R4.9.0/scripts/ctrlenv_setup.sh
+ctrlenv-activate ctrlenv-lucid/v1.7.0
 
-cd "/cds/group/pcds/epics-dev/screens/pydm/pmps-ui"
+cd "/cds/group/pcds/epics-dev/screens/pydm/pmps-ui" || exit
 python -m pmpsui --area "$1" --no-web &
